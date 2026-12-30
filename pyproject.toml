@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "sl-hospital-agentos"
+version = "0.1.0"
+description = "Auditable multi-agent hospital workflow simulator using synthetic FHIR-like records."
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1"]
+[project.optional-dependencies]
+test = ["httpx>=0.27,<1"]
+[tool.setuptools]
+packages = ["lab"]
+[tool.setuptools.package-data]
+lab = ["*.html","*.json"]

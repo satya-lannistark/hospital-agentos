@@ -1,0 +1,46 @@
+{
+  "bundle": {
+    "resourceType": "Bundle",
+    "type": "collection",
+    "entry": [
+      {
+        "resource": {
+          "resourceType": "Patient",
+          "id": "SIM-100"
+        }
+      },
+      {
+        "resource": {
+          "resourceType": "Observation",
+          "id": "SIM-L1",
+          "status": "registered",
+          "subject": {
+            "reference": "Patient/SIM-100"
+          }
+        }
+      },
+      {
+        "resource": {
+          "resourceType": "Observation",
+          "id": "SIM-other",
+          "status": "final",
+          "subject": {
+            "reference": "Patient/SIM-200"
+          }
+        }
+      },
+      {
+        "resource": {
+          "resourceType": "DocumentReference",
+          "id": "SIM-D1",
+          "status": "current",
+          "subject": {
+            "reference": "Patient/SIM-100"
+          }
+        }
+      }
+    ]
+  },
+  "approve_demo": false,
+  "use_local_model": false
+}
