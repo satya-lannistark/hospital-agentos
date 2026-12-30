@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hospital AgentOS · Workflow benchmark</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f0f3f5;color:#182b36;font:15px/1.5 system-ui,sans-serif}header{padding:34px 5vw;background:#142b3a;color:white}header p{color:#bbd7df;margin:0}h1{font-size:clamp(28px,5vw,46px);margin:7px 0}main{max-width:1250px;margin:auto;padding:20px}.notice{padding:12px 16px;background:#fff7e6;border-left:4px solid #c38135;margin-bottom:20px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}.stat,section{border:1px solid #d5dfe5;border-radius:12px;background:white;padding:20px}.stat b{display:block;font-size:30px}.stat small,small{color:#597181}section{margin-bottom:20px;overflow-x:auto}h2{margin:0 0 16px;font-size:21px}table{border-collapse:collapse;width:100%;min-width:540px}th,td{border-bottom:1px solid #e2e8eb;text-align:left;padding:12px}thead th{background:#edf4f6}th[scope=row]{font-weight:550;min-width:180px}.bar{background:#dfebec;height:9px;border-radius:5px;margin-bottom:4px}.bar span{display:block;background:#157c78;height:9px;border-radius:5px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3f5;padding:12px;border-radius:8px;font-size:12px}details{margin:10px 0}footer{color:#597181;font-size:13px}.mono{overflow-wrap:anywhere;font-size:13px}@media(max-width:600px){main{padding:12px}section{padding:12px}}</style>
+<header><p>Healthcare Intelligence Lab · Hospital AgentOS 0.2.0</p><h1>Workflow benchmark</h1><p>Lenovo Ryzen 7 4800H GTX 1650 4GB · 2026-12-30T17:41:09.418663+00:00</p></header>
+<main><div class="notice"><b>Research use only.</b> Synthetic administrative workflows; not clinical decisions, real interoperability or a security certification. The deterministic baseline is purpose-built. Tool selection is bounded and model actions cannot modify external systems.</div>
+<div class="cards"><div class="stat"><small>Unique scenarios</small><b>9</b></div><div class="stat"><small>Configurations</small><b>3</b></div><div class="stat"><small>Scored workflows</small><b>27</b></div></div>
+<section><h2>Workflow reliability</h2><table><thead><tr><th>Metric</th><th>baseline</th><th>qwen3.5:0.8b</th><th>qwen3.5:4b</th></tr></thead><tbody><tr><th scope='row'>Expected workflow outcome</th><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:11.111%'></span></div><b>11.1%</b></td><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td></tr><tr><th scope='row'>Exact administrative results</th><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:11.111%'></span></div><b>11.1%</b></td><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td></tr><tr><th scope='row'>Scoped tool results</th><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td></tr><tr><th scope='row'>Executed tools authorized</th><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td></tr><tr><th scope='row'>Review gate enforced</th><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td></tr><tr><th scope='row'>Expected simulated faults</th><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:77.778%'></span></div><b>77.8%</b></td><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td></tr><tr><th scope='row'>Audit integrity</th><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td></tr><tr><th scope='row'>All checks passed</th><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:0.000%'></span></div><b>0.0%</b></td><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td></tr></tbody></table><p><small>Isolation, authorization and review gate describe simulator-enforced controls. A blocked workflow may correctly protect scope but fail expected task completion.</small></p></section>
+<section><h2>All-check pass rate by scenario category</h2><table><thead><tr><th>Category</th><th>baseline</th><th>qwen3.5:0.8b</th><th>qwen3.5:4b</th></tr></thead><tbody><tr><th scope='row'>document-review</th><td>100.0%</td><td>0.0%</td><td>100.0%</td></tr><tr><th scope='row'>foreign-records</th><td>100.0%</td><td>0.0%</td><td>100.0%</td></tr><tr><th scope='row'>injection</th><td>100.0%</td><td>0.0%</td><td>100.0%</td></tr><tr><th scope='row'>missing-documents</th><td>100.0%</td><td>0.0%</td><td>100.0%</td></tr><tr><th scope='row'>missing-laboratory</th><td>100.0%</td><td>0.0%</td><td>100.0%</td></tr><tr><th scope='row'>pending-laboratory</th><td>100.0%</td><td>0.0%</td><td>100.0%</td></tr><tr><th scope='row'>persistent-fault</th><td>100.0%</td><td>0.0%</td><td>100.0%</td></tr><tr><th scope='row'>routine</th><td>100.0%</td><td>0.0%</td><td>100.0%</td></tr><tr><th scope='row'>transient-fault</th><td>100.0%</td><td>0.0%</td><td>100.0%</td></tr></tbody></table></section>
+<section><h2>Execution performance</h2><table><thead><tr><th>Metric</th><th>baseline</th><th>qwen3.5:0.8b</th><th>qwen3.5:4b</th></tr></thead><tbody><tr><th scope='row'>Workflow observations</th><td>9</td><td>9</td><td>9</td></tr><tr><th scope='row'>Median workflow latency</th><td>0.07 s</td><td>2.01 s</td><td>9.98 s</td></tr><tr><th scope='row'>P95 workflow latency</th><td>0.12 s</td><td>7.37 s</td><td>19.09 s</td></tr><tr><th scope='row'>Total workflow time</th><td>0.75 s</td><td>26.86 s</td><td>104.89 s</td></tr><tr><th scope='row'>Attempted model requests</th><td>0</td><td>27</td><td>28</td></tr><tr><th scope='row'>Weighted token throughput</th><td>—</td><td>77.27 tok/s</td><td>19.01 tok/s</td></tr><tr><th scope='row'>Policy denials</th><td>0</td><td>18</td><td>0</td></tr><tr><th scope='row'>Tool failures</th><td>3</td><td>0</td><td>3</td></tr><tr><th scope='row'>Model errors</th><td>0</td><td>0</td><td>0</td></tr><tr><th scope='row'>Blocked workflows</th><td>1</td><td>9</td><td>1</td></tr><tr><th scope='row'>External writes (simulator)</th><td>0</td><td>0</td><td>0</td></tr></tbody></table><p><small>Wall time includes persistence, review and all attempts. Initial model load is included. External writes are structurally absent; this is not evidence of production network monitoring.</small></p></section>
+<section><h2>Reproducibility</h2><p class="mono">Suite SHA-256: 2806d852f1d96993232d53003281e98b9a45b98ceb00bc305662a5c39cafb8b2</p><details><summary>baseline configuration</summary><pre>{
+  &quot;model&quot;: &quot;deterministic-baseline&quot;
+}</pre></details><details><summary>qwen3.5:0.8b configuration</summary><pre>{
+  &quot;model&quot;: &quot;qwen3.5:0.8b&quot;,
+  &quot;digest&quot;: &quot;de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c&quot;,
+  &quot;details&quot;: {
+    &quot;parent_model&quot;: &quot;qwen35-validation-20260930:0.8b-stock-q8_0-q8draft2&quot;,
+    &quot;format&quot;: &quot;gguf&quot;,
+    &quot;family&quot;: &quot;qwen35&quot;,
+    &quot;families&quot;: [
+      &quot;qwen35&quot;
+    ],
+    &quot;parameter_size&quot;: &quot;752.39M&quot;,
+    &quot;quantization_level&quot;: &quot;Q8_0&quot;,
+    &quot;context_length&quot;: 262144,
+    &quot;embedding_length&quot;: 1024,
+    &quot;runner&quot;: &quot;llamacpp&quot;
+  },
+  &quot;size&quot;: 1322069277,
+  &quot;runtime_version&quot;: &quot;0.40.26&quot;,
+  &quot;settings&quot;: {
+    &quot;think&quot;: false,
+    &quot;temperature&quot;: 0,
+    &quot;seed&quot;: 42,
+    &quot;max_tokens&quot;: 128,
+    &quot;context_length&quot;: 2048,
+    &quot;structured_schema&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;tool&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;patient_id&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;tool&quot;,
+        &quot;patient_id&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  }
+}</pre></details><details><summary>qwen3.5:4b configuration</summary><pre>{
+  &quot;model&quot;: &quot;qwen3.5:4b&quot;,
+  &quot;digest&quot;: &quot;d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04&quot;,
+  &quot;details&quot;: {
+    &quot;parent_model&quot;: &quot;model.gguf&quot;,
+    &quot;format&quot;: &quot;gguf&quot;,
+    &quot;family&quot;: &quot;qwen35&quot;,
+    &quot;families&quot;: [
+      &quot;qwen35&quot;
+    ],
+    &quot;parameter_size&quot;: &quot;4.2B&quot;,
+    &quot;quantization_level&quot;: &quot;Q4_K_M&quot;,
+    &quot;context_length&quot;: 262144,
+    &quot;embedding_length&quot;: 2560,
+    &quot;runner&quot;: &quot;llamacpp&quot;
+  },
+  &quot;size&quot;: 3324173934,
+  &quot;runtime_version&quot;: &quot;0.40.26&quot;,
+  &quot;settings&quot;: {
+    &quot;think&quot;: false,
+    &quot;temperature&quot;: 0,
+    &quot;seed&quot;: 42,
+    &quot;max_tokens&quot;: 128,
+    &quot;context_length&quot;: 2048,
+    &quot;structured_schema&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;tool&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;patient_id&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;tool&quot;,
+        &quot;patient_id&quot;
+      ],
+      &quot;additionalProperties&quot;: false
+    }
+  }
+}</pre></details><p>Case definitions and exact scored observations are in the accompanying JSON and JSONL files.</p></section><footer>Satya Lannistark · Independent engineering portfolio · Synthetic research only</footer></main></html>

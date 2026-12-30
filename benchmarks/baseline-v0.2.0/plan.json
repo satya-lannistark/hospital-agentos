@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "suite": "agentos-administrative-v1",
+  "suite_sha256": "6de9d5a104e1f24026de2a7dfc6f4efbcab3f417879ec4f013a0926c3d469685",
+  "synthetic": true,
+  "machine": "Build environment (deterministic baseline)",
+  "platform": {
+    "system": "Linux",
+    "release": "6.18.64",
+    "python": "3.12.16",
+    "architecture": "x86_64"
+  },
+  "started_utc": "2026-12-30T17:19:28.293664+00:00",
+  "models": [
+    "baseline"
+  ],
+  "model_metadata": {
+    "baseline": {
+      "model": "deterministic-baseline"
+    }
+  },
+  "per_category": 10,
+  "unique_cases": 90,
+  "qualification": "Synthetic administrative workflows; not clinical decisions, real interoperability or a security certification. The deterministic baseline is purpose-built. Tool selection is bounded and model actions cannot modify external systems."
+}

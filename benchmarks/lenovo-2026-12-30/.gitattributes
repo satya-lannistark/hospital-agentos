@@ -1,0 +1,5 @@
+# Preserve exact uploaded Windows JSON/JSONL bytes and generated checksum artifacts.
+*.json -text
+*.jsonl -text
+*.html -text
+SHA256SUMS.txt -text

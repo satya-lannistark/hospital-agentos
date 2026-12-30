@@ -1,17 +1,11 @@
-# Architecture and design decisions — Hospital AgentOS
+# Design and threat model
 
-Three specialized agents extract documentation, organize laboratory records and prepare an administrative handoff. A dependency-ordered state machine produces structured results and an audit log. Approval is a simulated human gate; it never sends or writes anything to a hospital.
+This simulator implements a finite-state orchestration pipeline with three independently prompted administrative roles. A role receives a task description, a fixed tool catalogue, assigned patient ID and only its scoped administrative metadata, never the expected labels or other patients' records. An optional Ollama client emits a JSON-schema-constrained request containing tool name and patient ID. It does not expose a native LLM function-calling server; the program interprets the bounded request as a proposed action.
 
-## System boundary
+The policy guard verifies running phase, matching role, exact allowed tool, assigned patient ID and upstream dependencies. A second check in the tool layer enforces fixture scope. Tools return identifiers, status inventories and a deterministic administrative handoff; no tools can write externally, query real systems, shell-execute or approve. Prompt injection may cause a wrong selection or refusal, but it cannot enlarge permissions. Two attempts per role cap retries; a malformed output, denied selection, transport failure or deliberate tool failure is observable in audit events. No silent fallback.
 
-The prototype runs locally. `GET /api/example` returns the synthetic fixture; `POST /api/run` accepts a JSON request with `synthetic_only: true` and a `payload` object. The core is also directly callable through the Python CLI. The dashboard renders structured results and plots where an output contains a series.
+SQLite commits state and hash-linked event batches atomically. Each version update checks the previous version and current audit/state hash; stale concurrent updates fail rather than overwrite newer state. Inference occurs outside the database transaction; two concurrent clients could make duplicated model requests before one compare-and-swap is rejected, but no external effects occur. State is restored by workflow ID, not replayed from the model. The latest stored event links the current state via SHA-256. The chain is not immutable or cryptographically signed: an attacker with database write access could recompute hashes. No authentication or production role-based identity is implemented; the approval actor is a local demo operator, not a verified clinician.
 
-The local model adapter is deliberately separate from deterministic calculations. A supported inference endpoint is configured by the operator, never chosen by untrusted request content. Model responses are text, not executable commands. There is no persistent patient database, external write connector, or autonomous clinical action.
+The new UI accepts only built-in synthetic scenario IDs and mode. Advance and review endpoints require the expected state version; review separately requires explicit confirmation. The old v0.1.0 payload-based compatibility smoke test remains separate and is not the stateful API. Local browser server defaults to loopback; the old acknowledgment is not de-identification or a guarantee of synthetic input. Never submit patient records.
 
-## Verification criteria
-
-Scope isolation, audit sequence integrity, approval gating, resource count.
-
-## Future engineering
-
-Extend the synthetic fixture coverage before substituting a real dataset; verify licenses, reference standards, dataset separation and model compatibility. Clinical performance, safety and deployment require validation outside this demonstration.
+Benchmark runs execute each configuration sequentially and flush case-level JSONL; the full simulator uses a dedicated SQLite file in each new output directory. Output includes exact-case and scenario-category rates, recorded final selections, policy denials, retry events, gate outcomes, time, runtime/model metadata and corpus fingerprint. These are fixture-specific engineering checks; they do not prove general AI safety.

@@ -9,3 +9,11 @@ weights/
 *.safetensors
 *.gguf
 .DS_Store
+
+# Local synthetic workflow state and uncatalogued benchmark runs
+runtime-state/
+benchmark-results/
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm

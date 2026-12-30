@@ -1,21 +1,9 @@
-# Model integration
+# Local model integration
 
-**Strategy:** Optional MedGemma 2 / Qwen adapter can summarize a fictional administrative handoff; workflow orchestration remains deterministic.
+Install and inspect a local Ollama model using your existing local setup; no model downloads are performed by the project. A loopback native /api/chat endpoint is selected only by the operator's LAB_OLLAMA_ENDPOINT environment setting; LAB_MODEL_ID identifies the installed model for the dashboard. The benchmark takes exact locally installed tags. Metadata records digest, model details, runtime version and decoding settings (structured schema, temperature 0, seed 42, think false, 128 generated token budget, 2048 context). The runtime rejects obvious cloud tags, remote-model metadata and non-loopback HTTP endpoints; loopback alone cannot prove the server is offline. For offline assurance use local weights and disable Ollama cloud features per the [Ollama local FAQ](https://docs.ollama.com/faq).
 
-## Model references
+The schema asks for a proposed tool and patient_id only. Each role receives independently prepared scope and a task. The finite-state orchestrator validates proposals, dispatches predefined tools, persists state and requires the human gate. The adapter does not execute model-written code or arbitrary functions, and only records final answer text (not reasoning traces). Actual Qwen 3.5 0.8B and 4B inference was measured on a Lenovo Ryzen 7 4800H / GTX 1650 4GB. See the [benchmark evidence](../benchmarks/lenovo-2026-12-30/) for exact configuration, limitations and observed failure behavior.
 
-- [MedGemma](https://developers.google.com/health-ai-developer-foundations/medgemma)
-- [MedGemma model card](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card)
-- [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B)
-- [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B)
+This release tests text-only administrative task selection, not MedGemma medical-image support. No MedGemma weights, benchmark or model compatibility claims. Optional native Ollama selection API integration is mocked in automated tests; measured deterministic benchmark uses no model. See [Ollama chat API](https://docs.ollama.com/api/chat).
 
-The optional adapter expects an operator-provided HTTP server on loopback that implements `/v1/chat/completions`. It does not install a runtime or download models. Check model terms, memory, tokenizer and server capabilities before use. Example configuration (macOS/Linux):
-
-```bash
-export LAB_MODEL_ENDPOINT=http://127.0.0.1:8000/v1/chat/completions
-export LAB_MODEL_ID=YOUR_LOCAL_MODEL_ID
-```
-
-Use a different dashboard port (e.g. `python -m lab --serve --port 8080`). Set the appropriate optional field only in projects with implemented inference calls (`use_local_model: true` or MedGuard's `mode: "local-model"`). The baseline remains the default. The current build verifies the adapter's local-only safety guards, not compatibility with any particular model runtime or performance of model weights.
-
-MedGemma and Qwen are external models, governed by their own terms. Their weights are not redistributed. This project's MIT license covers the new code only.
+The legacy single-shot /api/run path is maintained for backwards compatibility only. Use the new /api/workflows endpoints for persistent execution and review.
