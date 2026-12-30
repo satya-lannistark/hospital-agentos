@@ -63,8 +63,14 @@ See [model integration](docs/model-integration.md). Hosted medical models are no
 
 This is not a hospital integration, clinical decision tool, MCP server or autonomous treatment agent. FHIR-like example data is deliberately incomplete and not validated against a clinical profile.
 
-## Author and disclosure
+## About the Developer
 
-Satya Lannistark · [Portfolio](https://www.satyalannistark.de) · [GitHub](https://github.com/satya-lannistark).
+**Satya Lannistark — Medical AI Engineer**
 
-This is a new, AI-assisted independent portfolio implementation. The results describe only this repository's reproducible synthetic experiments, not previous or employer-owned research. See [license](LICENSE).
+Independent research and engineering project within the Healthcare Intelligence Lab, exploring auditable agent orchestration, dependency-aware hospital workflows and simulated human approval.
+
+Development incorporates AI-assisted engineering tools. The repository includes executable synthetic demonstrations, automated tests and documented verification. The local software verification suite was executed by Satya Lannistark.
+
+All experiments use synthetic data. No employer-owned research assets or confidential patient information are included.
+
+[Portfolio](https://www.satyalannistark.de) · [GitHub](https://github.com/satya-lannistark) · [MIT License](LICENSE)
